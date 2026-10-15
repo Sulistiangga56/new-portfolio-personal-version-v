@@ -920,16 +920,35 @@ main {
   line-height: 1.6;
 }
 
+.timeline-subtitle {
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.timeline-contributions {
+  display: grid;
+  gap: 8px;
+  margin-left: 0;
+}
+
+.timeline-contributions li {
+  color: var(--light-gray);
+  font-weight: var(--fw-300);
+  line-height: 1.65;
+}
+
 .timeline-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .timeline-location {
   font-size: 0.9rem;
   font-weight: 400;
-  color: #666;
+  color: var(--light-gray-70);
   text-align: right;
 }
 
@@ -1076,13 +1095,19 @@ main {
 }
 
 .project-item>a {
+  display: block;
   width: 100%;
 }
 
 .project-img {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(0, 0%, 95%);
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 15px;
@@ -1133,6 +1158,7 @@ main {
 .project-img img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
   transition: var(--transition-1);
 }
@@ -1158,6 +1184,21 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
+}
+
+.project-demo-link {
+  display: inline-block;
+  margin-top: 8px;
+  margin-left: 10px;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-demo-link:hover {
+  color: var(--white-2);
 }
 
 
@@ -2330,21 +2371,23 @@ textarea.form-input::-webkit-resizer {
   /* Fix radio button alignment with label/text */
   .cv-radio-group {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
   }
 
   .cv-radio-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    align-items: start;
+    column-gap: 8px;
+    line-height: 1.4;
     font-size: 15px;
     cursor: pointer;
   }
 
   .cv-radio-group input[type="radio"] {
-    margin: 0;
-    vertical-align: middle;
+    margin: 2px 0 0;
     accent-color: #007bff;
   }
 }
@@ -2407,20 +2450,22 @@ textarea.form-input::-webkit-resizer {
 /* Fix radio button alignment with label/text for desktop */
 .cv-radio-group {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
 }
 
 .cv-radio-group label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: start;
+  column-gap: 8px;
+  line-height: 1.45;
   font-size: 16px;
   cursor: pointer;
 }
 
 .cv-radio-group input[type="radio"] {
-  margin: 0;
-  vertical-align: middle;
+  margin: 2px 0 0;
   accent-color: #007bff;
 }
